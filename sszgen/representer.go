@@ -89,11 +89,10 @@ func (p *FieldParser) supportMap(ty types.Type) (map[*types.Interface]bool, erro
 	return p.ifaces.SupportMap(ty), nil
 }
 
-// expandField expands a struct field, applying any yaml field-config override
-// (progressive collections are declared in the generator config rather than
-// struct tags — they have no spec limit, but an ssz-max tag on the field is
-// retained as a limit on how large of a list unmarshal will allow.
 func (p *FieldParser) expandField(f *FieldDef, fc config.FieldConfig) (gentypes.ValRep, error) {
+	if fc.Unbounded && fc.Type != config.FieldTypeProgressiveList {
+		return nil, fmt.Errorf("field %s: unbounded is only valid on a ProgressiveList, got type %q", f.name, fc.Type)
+	}
 	switch fc.Type {
 	case "":
 		return p.expand(f)
@@ -111,11 +110,7 @@ func (p *FieldParser) expandProgressiveList(f *FieldDef, fc config.FieldConfig) 
 	if _, ok := f.typ.(*types.Slice); !ok {
 		return nil, fmt.Errorf("field %s: %s requires a slice type, got %v", f.name, fc.Type, f.typ)
 	}
-	// Expand as a bounded list first to resolve element SSZ dimensions against
-	// the tag, then mark it progressive. MaxSize is preserved: progressive
-	// lists have no spec limit, but the ssz-max limit is enforced when
-	// unmarshaling to prevent malicious inputs from triggering unbounded
-	// allocation.
+	// Expand as a bounded list first to resolve element SSZ dimensions against the tag.
 	vr, err := p.expand(f)
 	if err != nil {
 		return nil, err
@@ -129,13 +124,16 @@ func (p *FieldParser) expandProgressiveList(f *FieldDef, fc config.FieldConfig) 
 			return nil, fmt.Errorf("field %s: ProgressiveByteList requires a byte slice, got %v", f.name, f.typ)
 		}
 	}
+	if _, isByte := list.ElementValue.(*gentypes.ValueByte); isByte && fc.Unbounded {
+		return nil, fmt.Errorf("field %s: unbounded is not valid on a list of bytes", f.name)
+	}
 	// Apply an optional element override for nested progressive collections
 	// whose element has no named Go type to delegate to.
 	elem, err := applyElementConfig(f.name, list.ElementValue, fc.Element)
 	if err != nil {
 		return nil, err
 	}
-	return &gentypes.ValueList{ElementValue: elem, Progressive: true, MaxSize: list.MaxSize}, nil
+	return &gentypes.ValueList{ElementValue: elem, Progressive: true, MaxSize: list.MaxSize, Unbounded: fc.Unbounded}, nil
 }
 
 // applyElementConfig rewrites an already-expanded element value to its
@@ -143,6 +141,9 @@ func (p *FieldParser) expandProgressiveList(f *FieldDef, fc config.FieldConfig) 
 func applyElementConfig(field string, elem gentypes.ValRep, ec *config.FieldConfig) (gentypes.ValRep, error) {
 	if ec == nil {
 		return elem, nil
+	}
+	if ec.Unbounded && ec.Type != config.FieldTypeProgressiveList {
+		return nil, fmt.Errorf("field %s: element unbounded is only valid on a ProgressiveList, got type %q", field, ec.Type)
 	}
 	switch ec.Type {
 	case config.FieldTypeProgressiveList, config.FieldTypeProgressiveByteList:
@@ -155,11 +156,14 @@ func applyElementConfig(field string, elem gentypes.ValRep, ec *config.FieldConf
 				return nil, fmt.Errorf("field %s: element ProgressiveByteList requires a byte slice, got %v", field, elem)
 			}
 		}
+		if _, isByte := list.ElementValue.(*gentypes.ValueByte); isByte && ec.Unbounded {
+			return nil, fmt.Errorf("field %s: element unbounded is not valid on a list of bytes", field)
+		}
 		inner, err := applyElementConfig(field, list.ElementValue, ec.Element)
 		if err != nil {
 			return nil, err
 		}
-		return &gentypes.ValueList{ElementValue: inner, Progressive: true, MaxSize: list.MaxSize}, nil
+		return &gentypes.ValueList{ElementValue: inner, Progressive: true, MaxSize: list.MaxSize, Unbounded: ec.Unbounded}, nil
 	default:
 		return nil, fmt.Errorf("field %s: unsupported element config type %q", field, ec.Type)
 	}
@@ -180,17 +184,15 @@ func (p *FieldParser) expandProgressiveBitlist(f *FieldDef) (gentypes.ValRep, er
 	if !ok || basic.Kind() != types.Byte {
 		return nil, fmt.Errorf("field %s: ProgressiveBitlist requires a byte-slice-backed type, got %v", f.name, f.typ)
 	}
-	// A progressive bitlist has no spec limit and needs no tag, but when the
-	// field carries an ssz-max tag (in bits) it is retained so unmarshaling
-	// enforces the same limit as the non-progressive form.
-	maxSize := 0
+	// ssz-max is optional on a progressive bitlist and counts bits.
+	list := &gentypes.ValueList{ElementValue: &gentypes.ValueByte{Name: "byte"}, Progressive: true, Unbounded: true}
 	if dims, err := extractSSZDimensions(fmt.Sprintf("`%v`", f.tag)); err == nil && len(dims) > 0 && dims[0].IsList() {
-		maxSize = dims[0].ListLen()
+		list.MaxSize, list.Unbounded = dims[0].ListLen(), false
 	}
 	v := &gentypes.ValueOverlay{
 		Name:       named.Obj().Name(),
 		Package:    named.Obj().Pkg().Path(),
-		Underlying: &gentypes.ValueList{ElementValue: &gentypes.ValueByte{Name: "byte"}, Progressive: true, MaxSize: maxSize},
+		Underlying: list,
 	}
 	if !p.disableDelegation {
 		ifs, err := p.supportMap(named)

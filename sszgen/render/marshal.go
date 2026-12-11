@@ -240,9 +240,7 @@ func marshalListVariable(v *gentypes.ValueList, ref string, ctx *core.GenContext
 		marshalValue = execTmpl(rangeLoopTmpl, rangeLoopElements{NestedFieldName: nested, FieldName: ref, Body: internal})
 	}
 	if v.Progressive {
-		// progressive lists have no spec limit, so marshaling locally
-		// constructed data performs no max check (the field's ssz-max is only
-		// enforced as a decode bound when unmarshaling untrusted input)
+		// the limit is not part of progressive merkleization, so only unmarshal checks it
 		return execTmpl(tmplGenerateMarshalValueProgressiveList, marshalListElements{
 			FieldName:        ref,
 			MarshalValue:     marshalValue,

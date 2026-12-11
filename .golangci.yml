@@ -25,6 +25,7 @@ linters:
       - third_party$
       - builtin$
       - examples$
+      - testutil/\w+/\w+\.ssz\.go$
 formatters:
   enable:
     - goimports
@@ -37,3 +38,4 @@ formatters:
       - third_party$
       - builtin$
       - examples$
+      - testutil/\w+/\w+\.ssz\.go$

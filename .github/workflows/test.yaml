@@ -41,6 +41,17 @@ jobs:
       with:
         go-version-file: 'go.mod'
 
+    - name: Fetch ssz-specs vectors
+      env:
+        SSZ_SPECS_VERSION: v0.2.0
+        SSZ_SPECS_SHA256: a4431f19f99b6f153517cc53c96a0aba6e0713255e7283f795452b13ca91a776
+      run: |
+        f=ssz-test-vectors-$SSZ_SPECS_VERSION.tar.gz
+        curl -fsSL -o "$RUNNER_TEMP/$f" "https://github.com/ethereum/ssz-specs/releases/download/$SSZ_SPECS_VERSION/$f"
+        echo "$SSZ_SPECS_SHA256  $RUNNER_TEMP/$f" | sha256sum -c
+        mkdir -p ssz-specs-fixtures
+        tar xzf "$RUNNER_TEMP/$f" -C ssz-specs-fixtures fixtures/manifest.json fixtures/ssz
+
     - name: Test
       run: go test -v ./...
 

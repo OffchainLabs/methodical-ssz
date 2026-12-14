@@ -1,0 +1,242 @@
+package: github.com/OffchainLabs/methodical-ssz/sszgen/testutil/sszspecsfixture
+types:
+  - name: BitsStruct
+  - name: Boolean
+  - name: BooleanVector3
+  - name: BoundaryBitList256
+  - name: BoundaryBitVector1
+  - name: BoundaryBitVector255
+  - name: BoundaryBitVector256
+  - name: BoundaryBitVector257
+  - name: BoundaryBitVector7
+  - name: BoundaryBitVector9
+  - name: BoundaryUint64List32
+  - name: BoundedProgressiveBitList
+    fields:
+      A: {type: "ProgressiveBitlist"}
+  - name: BoundedUint64ProgressiveList
+    fields:
+      A: {type: "ProgressiveList"}
+  - name: BoundedVariableProgressiveList
+    fields:
+      A: {type: "ProgressiveList"}
+  - name: BudgetByteList33
+  - name: BudgetFixedPair
+  - name: BudgetUint16List8
+  - name: BudgetUint16Vector4
+  - name: BudgetUint32List3
+  - name: BudgetUint64List4
+  - name: Byte
+  - name: ByteList4
+  - name: ByteList512KiB
+  - name: Bytes32
+  - name: Bytes4
+  - name: Bytes52
+  - name: Bytes64
+  - name: ChunkEdgeBitList512
+  - name: ChunkEdgeBitList640
+  - name: ChunkEdgeBitVector513
+  - name: ChunkEdgeByteList96
+  - name: ChunkEdgeBytes1
+  - name: ChunkEdgeBytes31
+  - name: ChunkEdgeBytes33
+  - name: ChunkEdgeBytes96
+  - name: ConversionBitList2048
+  - name: ConversionBodyBounded
+  - name: ConversionBodyProgressive
+    fields:
+      AttestingIndices: {type: "ProgressiveList"}
+      AggregationBits: {type: "ProgressiveBitlist"}
+  - name: ConversionNestedList4
+  - name: ConversionNestedProgressiveList
+    fields:
+      A: {type: "ProgressiveList"}
+  - name: ConversionUint64List16
+  - name: ConversionUint64List8
+  - name: ConversionUint64ProgressiveList
+    fields:
+      A: {type: "ProgressiveList"}
+  - name: DensityUint16Vector16
+  - name: DensityUint32Vector8
+  - name: EmptyBytes4
+  - name: EmptyFixedPair
+  - name: EmptyUint64List4
+  - name: EmptyUint64Vector2
+  - name: FreeUint64ProgressiveList
+    fields:
+      A: {type: "ProgressiveList"}
+  - name: InteriorPairList4
+  - name: InteriorPairList4AElem
+  - name: InteriorTriple
+  - name: InteriorTripleFirst
+  - name: InteriorTripleLast
+  - name: InteriorTripleMiddle
+  - name: LayoutGapAtTwo
+    progressive: {inactive_indices: [2]}
+  - name: LayoutHeadLast
+    progressive: {inactive_indices: [0]}
+  - name: LayoutNarrowCollision
+    progressive: {inactive_indices: [1]}
+  - name: LayoutShapeV1
+    progressive: {}
+  - name: LayoutShapeV2
+    progressive: {}
+  - name: LayoutShapeV3
+    progressive: {inactive_indices: [1]}
+  - name: LayoutTwoTails
+    progressive: {inactive_indices: [1]}
+  - name: LayoutWideCollision
+    progressive: {inactive_indices: [0, 2]}
+  - name: OffsetTableList4
+  - name: PaddingBitList1
+  - name: PaddingBitVector12
+  - name: PaddingBitVector4
+  - name: PaddingBitVector7
+  - name: PaddingBitVector9
+  - name: PaddingTaggedBits
+  - name: ProgressiveBitList
+    fields:
+      A: {type: "ProgressiveBitlist"}
+  - name: SampleAliasByteElementList8
+  - name: SampleAliasByteList8
+  - name: SampleBeaconStateShape
+    progressive: {inactive_indices: [8, 9, 10, 28]}
+  - name: SampleBitList16
+  - name: SampleBitList8
+  - name: SampleBitListField
+  - name: SampleBitVector12
+  - name: SampleBitVector4
+  - name: SampleBitVector64
+  - name: SampleBitVector8
+  - name: SampleBooleanList8
+  - name: SampleBooleanVector8
+  - name: SampleBoundedListField
+    progressive: {inactive_indices: [1]}
+  - name: SampleByteList32
+  - name: SampleBytes32List8
+  - name: SampleBytes32ProgressiveList
+    fields:
+      A: {type: "ProgressiveList"}
+  - name: SampleBytes32Vector2
+  - name: SampleBytesThenFlag
+  - name: SampleCircle
+    progressive: {inactive_indices: [0]}
+  - name: SampleContainerWithProgressiveList
+    fields:
+      B: {type: "ProgressiveList"}
+  - name: SampleDefaultedShape
+    progressive: {inactive_indices: [1]}
+    fields:
+      Flags: {type: "ProgressiveBitlist"}
+  - name: SampleFifthLevelOpened
+    progressive: {inactive_indices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84]}
+  - name: SampleFlagThenBytes
+  - name: SampleFourthLevelExact
+    progressive: {inactive_indices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83]}
+  - name: SampleLeadingGaps
+    progressive: {inactive_indices: [0, 1]}
+  - name: SampleLeadingOffset
+  - name: SampleLevelBoundary
+    progressive: {inactive_indices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]}
+  - name: SampleListVector3
+  - name: SampleLoneOffset
+  - name: SampleMixedContainer
+  - name: SampleMultipleGaps
+    progressive: {inactive_indices: [1, 2, 4]}
+  - name: SampleNestedOffsets
+  - name: SampleNestedOffsetsInner
+  - name: SampleNestedProgressiveList
+    fields:
+      A: {type: "ProgressiveList", element: {type: "ProgressiveList"}}
+  - name: SampleOneField
+    progressive: {}
+  - name: SampleOuterShape
+    progressive: {inactive_indices: [1]}
+  - name: SampleOuterShapeInner
+    progressive: {inactive_indices: [1]}
+  - name: SampleProgressiveByteList
+    fields:
+      A: {type: "ProgressiveByteList"}
+  - name: SampleProgressiveFields
+    progressive: {}
+    fields:
+      Numbers: {type: "ProgressiveList"}
+      Flags: {type: "ProgressiveBitlist"}
+  - name: SampleProgressiveFlagThenBytes
+    progressive: {}
+  - name: SampleSpacedFields
+  - name: SampleSpacedOffsets
+  - name: SampleSquare
+    progressive: {inactive_indices: [1]}
+  - name: SampleSquareContainer
+  - name: SampleSquareContainerShape
+    progressive: {inactive_indices: [1]}
+  - name: SampleSquareProgressiveList
+    fields:
+      A: {type: "ProgressiveList"}
+  - name: SampleSquareProgressiveListAElem
+    progressive: {inactive_indices: [1]}
+  - name: SampleThirdLevelExact
+    progressive: {inactive_indices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+  - name: SampleTwoOffsets
+  - name: SampleUint16Vector3
+  - name: SampleUint32List16
+  - name: SampleUint64List8
+  - name: SampleUint64ProgressiveList
+    fields:
+      A: {type: "ProgressiveList"}
+  - name: SampleUint64Vector4
+  - name: SampleUint8Vector4
+  - name: SampleWidestLayout
+    progressive: {inactive_indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254]}
+  - name: ShapeBitVector40
+  - name: ShapeBooleanVector40
+  - name: ShapeByteList80
+  - name: ShapeBytes32
+  - name: ShapeNestedList3
+  - name: ShapeNestedVector3
+  - name: ShapeUint256Vector5
+  - name: ShapeUint64List12
+  - name: ShapeUint64List8
+  - name: ShapeUint64Vector12
+  - name: ShapeUint8Vector31
+  - name: ShapeUint8Vector32
+  - name: ShapeUint8Vector33
+  - name: SmokeBitList8
+  - name: TreeShapeBytes32List300
+  - name: TreeShapeExpansion
+  - name: TreeShapeExpansionBody
+  - name: TreeShapeFiveFields
+  - name: TreeShapePairList5
+  - name: TreeShapePairList5AElem
+  - name: TreeShapeSevenFields
+  - name: TreeShapeSummary
+  - name: TreeShapeVector3
+  - name: TreeShapeVector6
+  - name: TreeShapeVector8
+  - name: Uint16
+  - name: Uint256
+  - name: Uint32
+  - name: Uint64
+  - name: Uint8
+  - name: UniformUint64List16
+  - name: UniformUint64ProgressiveList
+    fields:
+      A: {type: "ProgressiveList"}
+  - name: UniformUint8List1024
+  - name: UniformUint8Vector128
+  - name: UniformUint8Vector96
+  - name: VarElemList5
+  - name: VarElemOuterList3
+  - name: VarElemRecordList4
+  - name: VarElemRecordList4AElem
+  - name: VarElemVector3
+  - name: WideOffsetPair
+  - name: WideSpacedOffsets
+  - name: WideTableList64
+  - name: ZeroBoundProgressiveList
+    fields:
+      A: {type: "ProgressiveList"}
+  - name: ZeroCapacityBitList
+  - name: ZeroCapacityByteList
+  - name: ZeroCapacityUint64List

@@ -15,7 +15,7 @@ import (
 )
 
 var sourcePackage, typeNamesArg, genConfigPath, output, packageNameOverride, buildTagsArg, goBuildConstraint string
-var disableDelegation, disableProgressive bool
+var disableDelegation bool
 
 var packageFlag = &cli.StringFlag{
 	Name:        "package",
@@ -57,11 +57,6 @@ var Generate = &cli.Command{
 			Usage:       "If specified, do not check for existing ssz method sets. helpful when the codegen source has them already.",
 			Destination: &disableDelegation,
 		},
-		&cli.BoolFlag{
-			Name:        "disable-progressive",
-			Usage:       "If specified, ignore all progressive config: containers merkleize as standard SSZ containers and progressive collections (list, byte list, bitlist) downgrade to their standard bounded forms.",
-			Destination: &disableProgressive,
-		},
 		&cli.StringFlag{
 			Name:        "override-package-name",
 			Value:       "",
@@ -85,9 +80,6 @@ var Generate = &cli.Command{
 		gc, err := genConfig(sourcePackage, typeNamesArg, genConfigPath)
 		if err != nil {
 			return err
-		}
-		if disableProgressive {
-			gc.DisableProgressive()
 		}
 		var buildTags []string
 		if buildTagsArg != "" {

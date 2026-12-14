@@ -70,17 +70,6 @@ const (
 	FieldTypeProgressiveByteList = "ProgressiveByteList"
 )
 
-// isProgressiveFieldType reports whether a FieldConfig.Type names a progressive
-// collection.
-func isProgressiveFieldType(t string) bool {
-	switch t {
-	case FieldTypeProgressiveList, FieldTypeProgressiveBitlist, FieldTypeProgressiveByteList:
-		return true
-	default:
-		return false
-	}
-}
-
 // TypeConfig is a struct that represents a type to generate.
 type TypeConfig struct {
 	Name string `json:"name"`
@@ -136,22 +125,6 @@ func ParseGeneratorConfig(input []byte) (*GeneratorConfig, error) {
 	}
 	g.populateTypeMap()
 	return g, nil
-}
-
-// DisableProgressive strips every progressive attribute from the config (the
-// container marker and per-field ProgressiveList/Bitlist/ByteList overrides) so
-// codegen produces standard SSZ. Backs the generate command's
-// --disable-progressive flag.
-func (g *GeneratorConfig) DisableProgressive() {
-	for i := range g.Types {
-		g.Types[i].Progressive = nil
-		for name, fc := range g.Types[i].Fields {
-			if isProgressiveFieldType(fc.Type) {
-				delete(g.Types[i].Fields, name)
-			}
-		}
-	}
-	g.populateTypeMap()
 }
 
 // NewGeneratorConfig can be used to create a GeneratorConfig struct with a package and list of types.

@@ -62,6 +62,8 @@ func (p *ProgressiveConfig) ActiveFields(numFields int) ([]bool, error) {
 type FieldConfig struct {
 	Type    string       `json:"type"`
 	Element *FieldConfig `json:"element,omitempty"`
+	// The ssz-max tag stays on an unbounded field because cross-package parsing needs it.
+	Unbounded bool `json:"unbounded,omitempty"`
 }
 
 const (

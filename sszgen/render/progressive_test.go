@@ -33,10 +33,10 @@ func progressiveContainer() *gentypes.ValueContainer {
 		ActiveFields: []bool{true, true, false, true, true, true},
 		Contents: []gentypes.ContainerField{
 			{Key: "A", Value: &gentypes.ValueUint{Name: "uint64", Size: 64}},
-			{Key: "B", Value: &gentypes.ValueList{Progressive: true, MaxSize: 1024, ElementValue: &gentypes.ValueUint{Name: "uint64", Size: 64}}},                                                                           // ProgressiveList[uint64] with an ssz-max limit
-			{Key: "C", Value: &gentypes.ValueList{Progressive: true, MaxSize: 32, ElementValue: &gentypes.ValuePointer{Referent: nested}}},                                                                                  // ProgressiveList of containers with an ssz-max limit
-			{Key: "D", Value: &gentypes.ValueOverlay{Name: "Bitlist", Package: "github.com/OffchainLabs/go-bitfield", Underlying: &gentypes.ValueList{Progressive: true, ElementValue: &gentypes.ValueByte{Name: "byte"}}}}, // ProgressiveBitlist
-			{Key: "E", Value: &gentypes.ValuePointer{Referent: nested}},                                                                                                                                                     // nested progressive container
+			{Key: "B", Value: &gentypes.ValueList{Progressive: true, MaxSize: 1024, ElementValue: &gentypes.ValueUint{Name: "uint64", Size: 64}}},                                                                                            // ProgressiveList[uint64] with an ssz-max limit
+			{Key: "C", Value: &gentypes.ValueList{Progressive: true, MaxSize: 32, ElementValue: &gentypes.ValuePointer{Referent: nested}}},                                                                                                   // ProgressiveList of containers with an ssz-max limit
+			{Key: "D", Value: &gentypes.ValueOverlay{Name: "Bitlist", Package: "github.com/OffchainLabs/go-bitfield", Underlying: &gentypes.ValueList{Progressive: true, Unbounded: true, ElementValue: &gentypes.ValueByte{Name: "byte"}}}}, // ProgressiveBitlist
+			{Key: "E", Value: &gentypes.ValuePointer{Referent: nested}},                                                                                                                                                                      // nested progressive container
 		},
 	}
 }

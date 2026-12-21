@@ -5,12 +5,10 @@ import "go/types"
 type ValueList struct {
 	ElementValue ValRep
 	MaxSize      int
-	// Progressive marks an SSZ ProgressiveList (or the underlying list of a
-	// ProgressiveBitlist): merkleized progressively, with no spec limit.
-	// MaxSize is still carried when the field declares an ssz-max tag so
-	// unmarshaling can reject untrusted inputs with lists larger than the limit.
-	// 0 means no limit is enforced while unmarshaling.
+	// Progressive also marks the underlying list of a ProgressiveBitlist.
 	Progressive bool
+	// Unbounded: progressive with no decode limit, unlike ssz-max:"0".
+	Unbounded bool
 }
 
 func (vl *ValueList) TypeName() string {

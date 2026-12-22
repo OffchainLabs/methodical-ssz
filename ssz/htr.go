@@ -460,28 +460,6 @@ func merkleizeChunks(elements [][32]byte, chunkCount uint64) [32]byte {
 	return elements[0]
 }
 
-func nextPowerOfTwo(v uint64) uint {
-	v--
-	v |= v >> 1
-	v |= v >> 2
-	v |= v >> 4
-	v |= v >> 8
-	v |= v >> 16
-	v++
-	return uint(v)
-}
-
-func getDepth(d uint64) uint8 {
-	if d == 0 {
-		return 0
-	}
-	if d == 1 {
-		return 1
-	}
-	i := nextPowerOfTwo(d)
-	return 64 - uint8(bits.LeadingZeros(i)) - 1
-}
-
 // Depth retrieves the appropriate depth for the provided trie size.
 func depth(v uint64) (out uint8) {
 	// bitmagic: binary search through a uint32, offset down by 1 to not round powers of 2 up.
